@@ -1,0 +1,689 @@
+/* Ultra-fast pure AMOLED black & white UI for Samsung Galaxy Watch 8 */
+:root {
+  --bg: #000000;
+  --fg: #ffffff;
+  --muted: #b8b8b8;
+  --card: #0c0c0c;
+  --card-active: #1d1d1d;
+  --border: #2e2e2e;
+  --border-hi: #666666;
+  --fs: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  font-size: var(--fs);
+  line-height: 1.42;
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  /* Безопасные отступы для круглого AMOLED-экрана Galaxy Watch 8 */
+  padding: 20px 14px 64px;
+  min-height: 100vh;
+}
+
+/* Главный экран с 3 кнопками */
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 84px);
+  gap: 10px;
+  padding: 6px 8px;
+}
+
+.home-title {
+  text-align: center;
+  font-size: 0.88em;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.big-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 18px;
+  background: var(--card);
+  color: var(--fg);
+  border: 1.5px solid var(--border-hi);
+  border-radius: 28px;
+  font-size: 1.05em;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.big-btn:active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.big-btn .badge {
+  font-size: 0.78em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.big-btn:active .badge {
+  color: #333;
+}
+
+/* Верхняя панель навигации (компактная, по центру под круглый край) */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 10px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid #1e1e1e;
+  margin: -10px -14px 10px;
+  padding-top: 12px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.nav-btn {
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border-hi);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.88em;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 34px;
+  flex-shrink: 0;
+}
+
+.nav-btn:active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.top-title {
+  font-size: 0.92em;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.font-ctl {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mini-btn {
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 4px 8px;
+  font-size: 0.78em;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 30px;
+  min-height: 30px;
+}
+
+.mini-btn:active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Быстрый поиск в списках */
+.search-wrap {
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border-hi);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 0.92em;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #888;
+}
+
+.search-input:focus {
+  border-color: var(--fg);
+}
+
+/* Список вопросов / задач */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item-btn:active {
+  background: var(--card-active);
+  border-color: var(--fg);
+}
+
+.item-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  border: 1px solid var(--border-hi);
+  font-size: 0.82em;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.item-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-title {
+  font-size: 0.94em;
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+.item-sub {
+  font-size: 0.78em;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.25;
+}
+
+/* Сетка вариантов №1–20 */
+.v-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 2px 4px;
+}
+
+.v-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  background: var(--card);
+  color: var(--fg);
+  border: 1.5px solid var(--border-hi);
+  border-radius: 20px;
+  font-size: 1.05em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.v-btn span {
+  font-size: 0.6em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.v-btn:active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.v-btn:active span {
+  color: #333;
+}
+
+/* Якорные вкладки внутри Варианта */
+.jumps {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  justify-content: center;
+}
+
+.jump-btn {
+  flex: 1;
+  padding: 7px 6px;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border-hi);
+  border-radius: 16px;
+  font-size: 0.8em;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.jump-btn:active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Контент ответа / решения */
+.doc-head {
+  font-size: 1.04em;
+  font-weight: 700;
+  line-height: 1.3;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-meta {
+  font-size: 0.78em;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.sec-tag {
+  display: inline-block;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border: 1px solid var(--fg);
+  border-radius: 12px;
+  margin: 14px 0 6px;
+}
+
+.stmt {
+  background: var(--card);
+  border: 1px solid var(--border-hi);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.94em;
+}
+
+.content h4 {
+  font-size: 0.96em;
+  font-weight: 700;
+  margin: 13px 0 6px;
+  padding-left: 8px;
+  border-left: 2.5px solid var(--fg);
+}
+
+.content p {
+  margin: 7px 0;
+  color: #f2f2f2;
+  line-height: 1.55;
+}
+
+.content ul {
+  margin: 6px 0 8px 16px;
+}
+
+.content li {
+  margin: 5px 0;
+  color: #f2f2f2;
+  line-height: 1.55;
+}
+
+/* Выделенный ответ задачи */
+.ans {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #111111;
+  border: 1.5px solid var(--fg);
+  border-radius: 14px;
+  font-size: 0.94em;
+  line-height: 1.75;
+}
+
+.ans-row {
+  display: block;
+  margin-top: 6px;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.06em;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 4px 0 2px;
+}
+
+/* Блок SVG-графика / чертежа */
+.fig {
+  margin: 10px 0;
+  padding: 8px 6px 6px;
+  background: #050505;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.fig svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.cap {
+  font-size: 0.76em;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
+/* Быстрая CSS-математика (0ms, без MathJax/KaTeX!) */
+sub, sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sup {
+  top: -0.45em;
+}
+
+sub {
+  bottom: -0.24em;
+}
+
+sup sub, sub sub {
+  font-size: 0.78em;
+  bottom: -0.22em;
+}
+
+.fb {
+  display: block;
+  margin: 8px 0;
+  padding: 12px 10px 10px;
+  background: #0d0d0d;
+  border: 1px solid #262626;
+  border-radius: 10px;
+  text-align: center;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.06em;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #444 #000;
+}
+
+.fb big {
+  font-size: 1.55em;
+  font-weight: 300;
+  vertical-align: middle;
+  line-height: 0.85;
+  margin: 0 1px;
+}
+
+.m {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.04em;
+  white-space: normal;
+}
+
+/* Дроби с полной шириной черты */
+.fr {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.28;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.fr > .n {
+  display: block;
+  text-align: center;
+  border-bottom: 1.2px solid var(--fg);
+  padding: 5px 5px 2px;
+}
+
+.fr > .d {
+  display: block;
+  text-align: center;
+  padding: 6px 5px 2px;
+}
+
+.m .fr {
+  font-size: 0.85em;
+  line-height: 1.18;
+}
+
+.m .fr > .n {
+  padding: 2px 4px 1px;
+}
+
+.m .fr > .d {
+  padding: 3px 4px 1px;
+}
+
+.ans big {
+  font-size: 1.45em;
+  font-weight: 300;
+  vertical-align: middle;
+  line-height: 0.85;
+}
+
+/* Растягивающийся векторный квадратный корень (inline-block сохраняет sub/sup и пробелы) */
+.sq {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  padding: 4px 5px 2px 0.8em;
+  margin: 2px 2px 1px 2px;
+  line-height: 1.38;
+  white-space: nowrap;
+}
+
+.sq::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.76em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24' preserveAspectRatio='none'%3E%3Cpath d='M0.5 14 L3.5 14 L6.5 23 L11.6 0.6 L12 0.6' fill='none' stroke='%23ffffff' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+.sq::after {
+  content: "";
+  position: absolute;
+  left: 0.71em;
+  right: 0;
+  top: 0.3px;
+  border-top: 1.3px solid var(--fg);
+  pointer-events: none;
+}
+
+/* Вектор, производные по времени (точки Ньютона) и квантовый оператор */
+.v, .dt, .ddt, .op {
+  position: relative;
+  display: inline-block;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.v {
+  font-weight: 700;
+}
+
+.v::after {
+  content: "→";
+  position: absolute;
+  top: -0.72em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.62em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.dt::after {
+  content: "•";
+  position: absolute;
+  top: -0.86em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.44em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ddt::after {
+  content: "••";
+  position: absolute;
+  top: -0.86em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.op::after {
+  content: "^";
+  position: absolute;
+  top: -0.72em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dt:has(> .v)::after,
+.ddt:has(> .v)::after {
+  top: -1.95em;
+}
+
+.op:has(> .v)::after {
+  top: -1.32em;
+}
+
+/* Интегралы и суммы с пределами */
+.opb {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+  margin: 0 3px;
+  white-space: nowrap;
+}
+
+.opb > .sy {
+  font-size: 1.45em;
+  line-height: 0.95;
+}
+
+.opb > .hi {
+  font-size: 0.66em;
+  line-height: 1.1;
+  margin-bottom: 1px;
+}
+
+.opb > .lo {
+  font-size: 0.66em;
+  line-height: 1.1;
+  margin-top: 1px;
+}
+
+/* Нижняя кнопка наверх / навигация */
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 8px;
+  font-size: 0.9em;
+}
+
+/* Разделитель секций внутри варианта */
+.var-block {
+  padding-top: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #262626;
+  padding-bottom: 14px;
+  scroll-margin-top: 58px;
+}
+
+.var-block:last-of-type {
+  border-bottom: none;
+}
+
+/* Адаптация под совсем компактный экран часов (<= 260px CSS) */
+@media (max-width: 280px) {
+  #app {
+    padding: 16px 10px 58px;
+  }
+  .v-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .big-btn {
+    padding: 10px 14px;
+    min-height: 48px;
+    font-size: 0.98em;
+  }
+  .topbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
